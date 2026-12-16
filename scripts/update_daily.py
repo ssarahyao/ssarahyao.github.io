@@ -1,7 +1,7 @@
-"""Pull Sarah's latest Stanford Daily articles into index.html.
+"""Pull Sarah's latest Stanford Daily articles into writing.html.
 
 Reads the public RSS feed of her author page and rewrites the block between
-<!-- DAILY:START --> and <!-- DAILY:END --> in index.html.
+<!-- DAILY:START --> and <!-- DAILY:END --> in writing.html.
 Runs automatically every day via .github/workflows/update-daily.yml,
 or by hand:  python3 scripts/update_daily.py
 Uses only the Python standard library.
@@ -15,7 +15,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 FEED = "https://stanforddaily.com/author/sqyao/feed/"
-INDEX = Path(__file__).resolve().parent.parent / "index.html"
+INDEX = Path(__file__).resolve().parent.parent / "writing.html"
 MAX_ITEMS = 6
 
 
@@ -42,11 +42,9 @@ def render(items):
     for i in items:
         e = lambda s: html.escape(s, quote=True)
         out.append(
-            '          <article class="piece">\n'
-            f'            <p class="piece-kicker">The Stanford Daily · {e(i["date"])}</p>\n'
-            f'            <h4><a href="{e(i["link"])}" target="_blank" rel="noopener">{e(i["title"])}</a></h4>\n'
-            f'            <p>{e(i["desc"])}</p>\n'
-            '          </article>'
+            f'        <li><span class="when">{e(i["date"])}</span><div class="what">'
+            f'<a href="{e(i["link"])}" target="_blank" rel="noopener">{e(i["title"])}</a>'
+            f'<p>{e(i["desc"])}</p></div></li>'
         )
     return "\n".join(out)
 
@@ -54,7 +52,7 @@ def render(items):
 def main():
     items = fetch_items()
     if not items:
-        print("Feed returned no articles; leaving index.html unchanged.")
+        print("Feed returned no articles; leaving writing.html unchanged.")
         return 0
     page = INDEX.read_text(encoding="utf-8")
     new = re.sub(

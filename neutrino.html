@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <title>Team Neutrino · Sarah Yao</title>
+  <meta name="description" content="Sarah Yao captained 4-H FIRST Robotics Competition Team Neutrino #3928 through the 2024–25 and 2025–26 seasons.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Sarah Yao, home"><img src="signature.svg?v=2" alt="" width="150" height="63"></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html" aria-current="page">work</a>
+      <a href="writing.html">writing</a>
+      <a href="about.html">about</a>
+      <a href="resume.pdf?v=202612161600" target="_blank" rel="noopener">résumé</a>
+    </nav>
+  </header>
+
+  <main>
+    <a class="back" href="index.html">← work</a>
+
+    <div class="project-head">
+      <h1>Team Neutrino #3928</h1>
+      <p>Captain &amp; technical lead, 4-H FIRST Robotics Competition</p>
+    </div>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Captain &amp; Technical Lead</dd></div>
+      <div><dt>When</dt><dd>2022–2026 · captain ’24–’26</dd></div>
+      <div><dt>Team</dt><dd>40+ students, 8 subteams</dd></div>
+    </dl>
+
+    <div class="slideshow" data-slideshow>
+      <div class="slides">
+        <figure class="slide">
+          <img src="images/web/neutrino-judges.jpg" alt="Sarah presenting Team Neutrino's robot to judges in the pits at the FIRST World Championship">
+        </figure>
+        <figure class="slide">
+          <img src="images/web/neutrino-pits.jpg" alt="Sarah leaning into Team Neutrino's 2026 robot to fix it in the pits, with teammates working alongside" loading="lazy">
+        </figure>
+        <figure class="slide">
+          <img src="images/web/neutrino-reveal.jpg" alt="Sarah speaking with Team Neutrino in front of a projected slide at the annual robot reveal" loading="lazy">
+        </figure>
+        <figure class="slide slide-portrait">
+          <img src="images/web/neutrino-deans.jpg" alt="Sarah with fellow Dean's List finalists at the FIRST World Championship awards" loading="lazy">
+        </figure>
+      </div>
+      <div class="slide-bar">
+        <p class="caption" data-caption>Presenting to judges at the FIRST World Championship<span>Houston</span></p>
+        <div class="slide-controls">
+          <button type="button" class="slide-btn" data-prev aria-label="Previous photo">←</button>
+          <span data-count>1 / 4</span>
+          <button type="button" class="slide-btn" data-next aria-label="Next photo">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>I captained Team Neutrino in the 2024–25 and 2025–26 seasons, leading 40+ students across eight technical and business subteams. I oversaw robot development, competition strategy and operations, and directed technical work on autonomous software, controls, electronics and robot systems.</p>
+      <p>Off the field, I led fundraising and sponsor relations that brought in $60K+ a year from 20+ sponsors. Our outreach reached 13,000+ people a year through 30+ community events. I also led our first efforts to found <strong style="font-weight:500">FLL Blastoff!</strong>, a rural robotics outreach program that reached 200+ participants over two summers and helped launch three new FIRST LEGO League teams.</p>
+
+      <div class="honors">
+        <h2 class="section-title">recognition</h2>
+        <ul class="rows">
+          <li><span class="when">2022–2026</span><div class="what">FIRST World Championship qualifier every season<p>Earning the Engineering Inspiration Award, FIRST’s championship-qualifying award for advancing STEM in the community</p></div></li>
+          <li><span class="when">2025–26</span><div class="what">Iowa Regional Winners · Minnesota Bluff Country Regional Finalists<p>Regional Engineering Inspiration Award (sponsored by SpaceX) · Team Sustainability Award (sponsored by Dow)</p></div></li>
+          <li><span class="when">2024–25</span><div class="what">FIRST Dean’s List Finalist<p>One of 180 finalists from 150,000+ students worldwide, for leadership, technical expertise and service. Also: Central Missouri Regional Finalists, Regional Engineering Inspiration Award, Team Sustainability Award.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Sarah Yao</span>
+    <nav aria-label="Contact">
+      <a href="mailto:sqyao@stanford.edu">email</a>
+      <a href="https://www.linkedin.com/in/ssarahyao" target="_blank" rel="noopener">linkedin</a>
+      <a href="resume.pdf?v=202612161600" target="_blank" rel="noopener">résumé</a>
+    </nav>
+  </footer>
+
+  <script src="site.js?v=4"></script>
+  <script>
+    // Swap the caption to match the photo on screen.
+    (function () {
+      var caps = [
+        ['Presenting to judges at the FIRST World Championship', 'Houston'],
+        ['Fixing the 2026 season robot in the pits before a match', '2026'],
+        ['Presenting at Team Neutrino’s annual robot reveal', 'Robot reveal'],
+        ['Dean’s List celebration at the FIRST World Championship', 'Houston']
+      ];
+      var track = document.querySelector('.slides');
+      var cap = document.querySelector('[data-caption]');
+      var last = 0;
+      track.addEventListener('scroll', function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i === last || !caps[i]) return;
+        last = i;
+        cap.innerHTML = caps[i][0] + '<span>' + caps[i][1] + '</span>';
+      });
+    })();
+  </script>
+</body>
+</html>
