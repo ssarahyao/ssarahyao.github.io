@@ -71,7 +71,7 @@ main { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
 .caption span { display: block; color: var(--ink-faint); font-size: 11px; }
 
 /* big centered photo, Hannah-style */
-.hero-photo { max-width: 560px; margin: 24px auto 0; }
+.hero-photo { max-width: 440px; margin: 24px auto 0; }
 .hero-photo img { width: 100%; height: auto; }
 
 /* ---------- home: intro ---------- */
