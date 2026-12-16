@@ -190,6 +190,8 @@ a.card[href$=".html"] .card-title h2::after { content: " →"; }
 .slide-btn:hover { color: var(--ink); }
 
 .prose { max-width: var(--measure); margin-top: 48px; }
+.prose > h2 { font-size: 15px; margin: 2.4em 0 .8em; }
+.prose > h2:first-child { margin-top: 0; }
 .honors { margin-top: 32px; }
 
 /* ---------- footer ---------- */
