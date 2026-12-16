@@ -165,6 +165,9 @@ a.card[href$=".html"] .card-title h2::after { content: " →"; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 640px; margin-top: 24px; }
 .pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+.photo-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--tile); }
+
 /* ---------- project page ---------- */
 .back { display: inline-block; font-size: var(--small); color: var(--ink-soft); text-decoration: none; margin-top: 40px; }
 .back:hover { color: var(--ink); }
@@ -219,5 +222,6 @@ a.card[href$=".html"] .card-title h2::after { content: " →"; }
   .cols { grid-template-columns: 1fr; gap: 40px; }
   .meta { grid-template-columns: 1fr 1fr; }
   .polaroid { width: calc(50% - 9px); }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .section { margin-top: 64px; }
 }
