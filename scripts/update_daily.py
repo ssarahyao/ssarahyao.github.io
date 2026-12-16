@@ -1,7 +1,7 @@
-"""Pull Sarah's latest Stanford Daily articles into writing.html.
+"""Pull Sarah's latest Stanford Daily articles into writing.html (all) and index.html (latest 2).
 
 Reads the public RSS feed of her author page and rewrites the block between
-<!-- DAILY:START --> and <!-- DAILY:END --> in writing.html.
+<!-- DAILY:START/END --> in writing.html and <!-- DAILY-HOME:START/END --> in index.html.
 Runs automatically every day via .github/workflows/update-daily.yml,
 or by hand:  python3 scripts/update_daily.py
 Uses only the Python standard library.
@@ -15,7 +15,9 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 FEED = "https://stanforddaily.com/author/sqyao/feed/"
-INDEX = Path(__file__).resolve().parent.parent / "writing.html"
+ROOT = Path(__file__).resolve().parent.parent
+# (file, marker, how many articles)
+TARGETS = [(ROOT / "writing.html", "DAILY", None), (ROOT / "index.html", "DAILY-HOME", 2)]
 MAX_ITEMS = 6
 
 
@@ -52,20 +54,22 @@ def render(items):
 def main():
     items = fetch_items()
     if not items:
-        print("Feed returned no articles; leaving writing.html unchanged.")
+        print("Feed returned no articles; leaving pages unchanged.")
         return 0
-    page = INDEX.read_text(encoding="utf-8")
-    new = re.sub(
-        r"(<!-- DAILY:START -->\n).*?(\n\s*<!-- DAILY:END -->)",
-        lambda m: m.group(1) + render(items) + m.group(2),
-        page,
-        flags=re.S,
-    )
-    if new == page:
-        print("No new articles.")
-    else:
-        INDEX.write_text(new, encoding="utf-8")
-        print(f"Updated with {len(items)} articles.")
+    for path, marker, limit in TARGETS:
+        page = path.read_text(encoding="utf-8")
+        chosen = items if limit is None else items[:limit]
+        new = re.sub(
+            rf"(<!-- {marker}:START -->\n).*?(\n\s*<!-- {marker}:END -->)",
+            lambda m: m.group(1) + render(chosen) + m.group(2),
+            page,
+            flags=re.S,
+        )
+        if new == page:
+            print(f"{path.name}: no change.")
+        else:
+            path.write_text(new, encoding="utf-8")
+            print(f"{path.name}: updated with {len(chosen)} articles.")
     return 0
 
 
