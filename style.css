@@ -75,6 +75,10 @@ main { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
 .hero-photo img { width: 100%; height: auto; }
 
 /* ---------- home: intro ---------- */
+.intro-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: clamp(32px, 6vw, 88px); align-items: end; padding-top: 56px; }
+.intro-wrap .intro { padding-top: 0; padding-bottom: 0; }
+.intro-photo { margin: 0; }
+.intro-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .intro { padding: 56px 0 8px; max-width: 620px; }
 .intro h1 { font-size: 15px; margin-bottom: 12px; }
 .intro p { color: var(--ink-soft); }
@@ -218,6 +222,8 @@ a.card[href$=".html"] .card-title h2::after { content: " →"; }
   .logo img { width: 124px; }
   .nav { gap: 14px; }
   .intro { padding-top: 32px; }
+  .intro-wrap { grid-template-columns: 1fr; padding-top: 32px; gap: 28px; }
+  .intro-photo { max-width: 240px; order: -1; }
   .work-grid { grid-template-columns: 1fr; gap: 44px; }
   .rows li { grid-template-columns: 1fr; gap: 2px; }
   .feature-piece { grid-template-columns: 1fr; gap: 16px; }
