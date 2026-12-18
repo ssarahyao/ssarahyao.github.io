@@ -72,18 +72,24 @@ def fetch_items():
 
 
 def render(books):
+    """Each book is a spine on a shelf; clicking it slides the cover out."""
     e = lambda s: html.escape(s, quote=True)
     out = []
-    for b in books:
-        if b["cover"]:
-            media = f'<img src="{e(b["cover"])}" alt="Cover of {e(b["title"])}" loading="lazy">'
-        else:
-            media = f'<span class="book-blank">{e(b["title"])}</span>'
+    for i, b in enumerate(books):
+        seed = sum(ord(c) for c in b["title"])
+        height = 80 + seed % 19             # spines of slightly different heights
+        width = 36 + min(len(b["title"]), 28) // 2
+        surname = b["author"].split()[-1] if b["author"] else ""
+        cover = (
+            f'<img src="{e(b["cover"])}" alt="Cover of {e(b["title"])}" crossorigin="anonymous">'
+            if b["cover"] else f'<span class="book-blank">{e(b["title"])}</span>'
+        )
         out.append(
-            f'        <li><a class="book" href="{e(b["link"])}" target="_blank" rel="noopener">'
-            f'<span class="book-cover">{media}</span>'
-            f'<span class="book-title">{e(b["title"])}</span>'
-            f'<span class="book-author">{e(b["author"])}</span></a></li>'
+            f'        <li class="shelf-book{" open" if i == 0 else ""}" style="--h:{height}%;--w:{width}px"'
+            f' data-title="{e(b["title"])}" data-author="{e(b["author"])}" data-link="{e(b["link"])}">'
+            f'<button class="spine" type="button" aria-expanded="{"true" if i == 0 else "false"}">'
+            f'<span class="spine-title">{e(b["title"])}</span><span class="spine-author">{e(surname)}</span></button>'
+            f'<a class="spine-cover" href="{e(b["link"])}" target="_blank" rel="noopener" tabindex="-1">{cover}</a></li>'
         )
     return "\n".join(out)
 
