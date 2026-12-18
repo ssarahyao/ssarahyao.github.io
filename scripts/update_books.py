@@ -105,7 +105,7 @@ def render_home(books):
         label = f'{b["title"]} by {b["author"]}' if b["author"] else b["title"]
         media = (f'<img src="{e(b["cover"])}" alt="" loading="lazy">' if b["cover"]
                  else f'<span class="book-blank">{e(b["title"])}</span>')
-        out.append(f'        <li><a href="books.html" title="{e(label)}" aria-label="{e(label)}">{media}</a></li>')
+        out.append(f'        <li><a href="books.html" aria-label="{e(label)}">{media}</a></li>')
     return "\n".join(out)
 
 

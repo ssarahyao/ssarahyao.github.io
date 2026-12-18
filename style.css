@@ -173,13 +173,25 @@ a.card[href$=".html"] .card-title h2::after { content: " →"; }
 }
 @media (prefers-reduced-motion: reduce) { .spine, .spine-cover { transition: none; } }
 
-.book-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 120px)); gap: 18px; }
-.book-strip a { display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--tile);
-  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 16px rgba(0,0,0,.08); transition: transform .3s ease; }
-.book-strip a:hover, .book-strip a:focus-visible { transform: translateY(-5px) rotate(-1deg); }
+.book-strip { list-style: none; margin: 0 0 6px; padding: 10px 0 34px; display: flex; align-items: flex-end; }
+.book-strip li { position: relative; flex: none; margin-right: -18px; transition: margin .45s cubic-bezier(.2,.8,.2,1); }
+.book-strip:hover li, .book-strip:focus-within li { margin-right: 14px; }
+.book-strip a { display: block; width: 78px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px; background: var(--tile);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.05), -6px 4px 14px -6px rgba(0,0,0,.28);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease; }
+.book-strip li:nth-child(odd) a { transform: rotate(-2deg); }
+.book-strip li:nth-child(even) a { transform: rotate(1.5deg) translateY(-3px); }
+.book-strip a:hover, .book-strip a:focus-visible { transform: translateY(-8px) rotate(0); box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 12px 22px -8px rgba(0,0,0,.3); }
 .book-strip img { width: 100%; height: 100%; object-fit: cover; }
-.book-strip .book-blank { width: 100%; font-size: var(--small); }
-@media (max-width: 600px) { .book-strip { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+.book-strip .book-blank { width: 100%; font-size: 10px; padding: 8px; }
+.book-strip a::after { content: attr(aria-label); position: absolute; left: 0; top: calc(100% + 10px); width: 160px;
+  font-size: 11px; line-height: 1.35; color: var(--ink-soft); opacity: 0; transform: translateY(-3px);
+  transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+.book-strip li { overflow: visible; }
+.book-strip a { overflow: visible; }
+.book-strip img { border-radius: 2px; }
+.book-strip a:hover::after, .book-strip a:focus-visible::after { opacity: 1; transform: none; }
+@media (hover: none) { .book-strip li { margin-right: 12px; } }
 
 /* ---------- about ---------- */
 .about-text { margin-top: 56px; }
