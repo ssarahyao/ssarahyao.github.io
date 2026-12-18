@@ -98,16 +98,16 @@ def render(books):
 
 
 def render_home(books):
-    """Newest few books as a flat, type-only stack for the home page; each leads to the Books page."""
+    """Newest few books as upright, type-only spines for the home page; each leads to the Books page."""
     e = lambda s: html.escape(s, quote=True)
     out = []
     for b in books[:HOME_COUNT]:
         seed = sum(ord(c) for c in b["title"])
-        width = 72 + seed % 25           # books of slightly different lengths
-        shift = (seed // 7) % 5 * 4      # and not perfectly squared up
+        height = 78 + seed % 23          # upright books of slightly different heights
+        width = 52 + seed % 9
         label = f'{b["title"]} by {b["author"]}' if b["author"] else b["title"]
         out.append(
-            f'        <li style="--w:{width}%;--x:{shift}px"><a href="books.html" aria-label="{e(label)}">'
+            f'        <li style="--h:{height}%;--sw:{width}px"><a href="books.html" aria-label="{e(label)}">'
             f'<span class="stack-title">{e(b["title"])}</span>'
             f'<span class="stack-author">{e(b["author"])}</span></a></li>'
         )

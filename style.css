@@ -173,16 +173,17 @@ a.card[href$=".html"] .card-title h2::after { content: " →"; }
 }
 @media (prefers-reduced-motion: reduce) { .spine, .spine-cover { transition: none; } }
 
-.book-stack { list-style: none; margin: 0 0 16px; padding: 0; max-width: 520px; }
-.book-stack li { width: var(--w); max-width: calc(100% - var(--x)); margin-left: var(--x); }
-.book-stack li + li { margin-top: -1px; }
-.book-stack a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-  padding: 9px 14px; border: 1px solid var(--ink); background: var(--bg, #fff); color: var(--ink);
-  text-decoration: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .25s ease, color .25s ease; }
-.book-stack a:hover, .book-stack a:focus-visible { transform: translateX(10px); background: var(--ink); color: var(--bg, #fff); outline: none; }
-.stack-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.stack-author { flex: none; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
-@media (max-width: 600px) { .book-stack li { width: calc(var(--w) + 8%); } }
+.book-stack { list-style: none; margin: 0 0 16px; padding: 0 2px; display: flex; align-items: flex-end; gap: 0;
+  height: 250px; border-bottom: 1px solid var(--ink); }
+.book-stack li { height: var(--h); flex: none; }
+.book-stack li + li { margin-left: -1px; }
+.book-stack a { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px;
+  width: var(--sw); height: 100%; padding: 16px 0; writing-mode: vertical-rl;
+  border: 1px solid var(--ink); border-bottom: 0; background: var(--bg); color: var(--ink); text-decoration: none;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .25s ease, color .25s ease; }
+.book-stack a:hover, .book-stack a:focus-visible { transform: translateY(-12px); background: var(--ink); color: var(--bg); outline: none; }
+.stack-title { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 0; }
+.stack-author { flex: none; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
 @media (prefers-reduced-motion: reduce) { .book-stack a { transition: none; } }
 
 /* ---------- about ---------- */
