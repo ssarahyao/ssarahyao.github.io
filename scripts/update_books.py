@@ -1,42 +1,73 @@
 """Pull book recs from Sarah's Goodreads "divine" shelf into books.html.
 
-Reads the shelf's RSS feed and rewrites the block between
+Reads the shelf's public Goodreads widget and rewrites the block between
 <!-- BOOKS:START --> and <!-- BOOKS:END --> in books.html.
 Runs every day via .github/workflows/update-daily.yml, or by hand:
     python3 scripts/update_books.py
 
-The shelf must be readable without signing in. Either:
-  * set Goodreads → Settings → Privacy → "Who can view my profile" to "anyone", or
-  * paste the shelf's private RSS link (it ends in ...&key=XXXX) into FEED below.
+The Goodreads profile must stay public ("Who can view my profile: anyone").
 Uses only the Python standard library.
 """
 import html
 import re
 import sys
+import time
+import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
-FEED = "https://www.goodreads.com/review/list_rss/94338001?shelf=divine"
+# Goodreads retired RSS feeds; its embeddable shelf widget is still public.
+WIDGET = "https://www.goodreads.com/review/grid_widget/94338001?shelf=divine&num_books=200"
+SHELF = "https://www.goodreads.com/review/list/94338001?shelf=divine"
+UA = {"User-Agent": "Mozilla/5.0 (portfolio-books-updater)"}
 PAGE = Path(__file__).resolve().parent.parent / "books.html"
 
 
+def get(url, tries=3):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(2)
+
+
+def book_details(book_id, title):
+    """Public book page -> (link, author). Review links need a sign-in, book pages don't."""
+    url = f"https://www.goodreads.com/book/show/{book_id}"
+    try:
+        page = get(url)
+    except Exception:
+        return url, ""
+    og = re.search(r'og:title" content="([^"]*)', page)
+    author = re.search(r'ContributorLink__name"[^>]*>([^<]+)', page) or re.search(
+        r"<title[^>]*>.*? by (.+?) \| Goodreads", page)
+    if og and html.unescape(og.group(1)).strip().lower() != title.lower():
+        # Cover id wasn't the book id; fall back to a search for the title.
+        return "https://www.goodreads.com/search?q=" + urllib.parse.quote(title), ""
+    return url, html.unescape(author.group(1)).strip() if author else ""
+
+
 def fetch_items():
-    req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0 (portfolio-books-updater)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        root = ET.fromstring(r.read())
+    js = get(WIDGET)
+    # The widget is JS: var widget_code = '...escaped html...';
+    markup = js.replace('\\"', '"').replace("\\/", "/").replace("\\n", "\n").replace("\\'", "'")
     books = []
-    for it in root.iter("item"):
-        book_id = (it.findtext("book_id") or "").strip()
-        cover = (it.findtext("book_large_image_url") or it.findtext("book_medium_image_url") or "").strip()
+    for m in re.finditer(r'<a title="([^"]*)"[^>]*>\s*<img[^>]*src="([^"]+)"', markup):
+        title = html.unescape(m.group(1)).strip()
+        cover = m.group(2)
+        book_id = re.search(r"/(\d+)(?:\._S[XY]\d+_)?\.\w+$", cover)
         if "nophoto" in cover:
             cover = ""
-        books.append({
-            "title": (it.findtext("title") or "").strip(),
-            "author": (it.findtext("author_name") or "").strip(),
-            "cover": cover,
-            "link": f"https://www.goodreads.com/book/show/{book_id}" if book_id else (it.findtext("link") or "").strip(),
-        })
+        cover = re.sub(r"\._S[XY]\d+_(?=\.\w+$)", "", cover)  # full-size image
+        if book_id and cover:
+            link, author = book_details(book_id.group(1), title)
+        else:
+            link, author = "https://www.goodreads.com/search?q=" + urllib.parse.quote(title), ""
+        books.append({"title": title, "author": author, "cover": cover, "link": link})
     return books
 
 
@@ -64,7 +95,7 @@ def main():
         print(f"Couldn't read the Goodreads shelf ({err}); leaving books.html unchanged.")
         return 0
     if not books:
-        print("Shelf feed had no books; leaving books.html unchanged.")
+        print("Shelf widget had no books; leaving books.html unchanged.")
         return 0
     page = PAGE.read_text(encoding="utf-8")
     new = re.sub(
