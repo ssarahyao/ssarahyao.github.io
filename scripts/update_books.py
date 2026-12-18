@@ -23,7 +23,8 @@ UA = {"User-Agent": "Mozilla/5.0 (portfolio-books-updater)"}
 SITE = Path(__file__).resolve().parent.parent
 PAGE = SITE / "books.html"
 HOME = SITE / "index.html"
-HOME_COUNT = 4
+# Home page shows only these favorites (titles as they appear on Goodreads).
+HOME_PICKS = ["Cloud Cuckoo Land"]
 
 
 def get(url, tries=3):
@@ -98,10 +99,11 @@ def render(books):
 
 
 def render_home(books):
-    """Newest few books as upright, type-only spines for the home page; each leads to the Books page."""
+    """All-time favorites as upright, type-only spines for the home page; each leads to the Books page."""
     e = lambda s: html.escape(s, quote=True)
     out = []
-    for b in books[:HOME_COUNT]:
+    picks = [b for b in books if b["title"] in HOME_PICKS] or books[:1]
+    for b in picks:
         seed = sum(ord(c) for c in b["title"])
         height = 78 + seed % 23          # upright books of slightly different heights
         width = 52 + seed % 9
@@ -117,7 +119,7 @@ def render_home(books):
 def replace_block(path, marker, body):
     page = path.read_text(encoding="utf-8")
     new = re.sub(
-        rf"(<!-- {marker}:START -->\n).*?(\s*<!-- {marker}:END -->)",
+        rf"(<!-- {marker}:START -->\n).*?(\n[ \t]*<!-- {marker}:END -->)",
         lambda m: m.group(1) + body + m.group(2),
         page,
         flags=re.S,
