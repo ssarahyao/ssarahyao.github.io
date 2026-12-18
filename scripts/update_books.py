@@ -99,28 +99,22 @@ def render(books):
 
 
 def render_home(books):
-    """All-time favorites as upright, type-only spines for the home page; each leads to the Books page."""
+    """The all-time favorite's title and author for the home page."""
     e = lambda s: html.escape(s, quote=True)
-    out = []
     picks = [b for b in books if b["title"] in HOME_PICKS] or books[:1]
+    out = []
     for b in picks:
-        seed = sum(ord(c) for c in b["title"])
-        height = 78 + seed % 23          # upright books of slightly different heights
-        width = 52 + seed % 9
-        label = f'{b["title"]} by {b["author"]}' if b["author"] else b["title"]
-        out.append(
-            f'        <li style="--h:{height}%;--sw:{width}px"><a href="books.html" aria-label="{e(label)}">'
-            f'<span class="stack-title">{e(b["title"])}</span>'
-            f'<span class="stack-author">{e(b["author"])}</span></a></li>'
-        )
+        out.append(f'          <p class="fav-title"><a href="books.html">{e(b["title"])}</a></p>')
+        if b["author"]:
+            out.append(f'          <p class="fav-author">{e(b["author"])}</p>')
     return "\n".join(out)
 
 
 def replace_block(path, marker, body):
     page = path.read_text(encoding="utf-8")
     new = re.sub(
-        rf"(<!-- {marker}:START -->\n).*?(\n[ \t]*<!-- {marker}:END -->)",
-        lambda m: m.group(1) + body + m.group(2),
+        rf"(<!-- {marker}:START -->)\n?.*?(\n[ \t]*<!-- {marker}:END -->)",
+        lambda m: m.group(1) + "\n" + body + m.group(2),
         page,
         flags=re.S,
     )

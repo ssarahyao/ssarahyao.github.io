@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -155,14 +155,36 @@
     </section>
 
     <section class="section reveal">
-      <h2 class="section-title">all-time favorite</h2>
-      <ul class="book-stack">
-        <!-- This block updates automatically from Goodreads. Don't edit by hand. -->
-        <!-- BOOKS-HOME:START -->
-        <li style="--h:99%;--sw:57px"><a href="books.html" aria-label="Cloud Cuckoo Land by Anthony Doerr"><span class="stack-title">Cloud Cuckoo Land</span><span class="stack-author">Anthony Doerr</span></a></li>
-        <!-- BOOKS-HOME:END -->
-      </ul>
-      <p class="caption"><a href="books.html">More book recs →</a></p>
+      <h2 class="section-title">all-time favorite book</h2>
+      <div class="fav">
+        <a class="fav-book" href="books.html" aria-hidden="true" tabindex="-1">
+          <svg viewBox="0 0 240 170" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path class="edge" d="M14 136 C 58 127 100 131 120 146 C 140 131 182 127 226 136"/>
+            <path class="edge" d="M16 132 C 58 123 100 127 120 141 C 140 127 182 123 224 132"/>
+            <path class="page" d="M120 40 C 104 24 64 20 18 28 L 18 128 C 62 120 104 124 120 137 Z"/>
+            <path class="page" d="M120 40 C 136 24 176 20 222 28 L 222 128 C 178 120 136 124 120 137 Z"/>
+            <g class="lines" stroke-width=".8">
+              <path d="M34 44 C 64 38 94 40 108 50"/><path d="M34 56 C 64 50 94 52 108 62"/>
+              <path d="M34 68 C 64 62 94 64 108 74"/><path d="M34 80 C 64 74 94 76 108 86"/>
+              <path d="M34 92 C 58 87 80 88 92 92"/>
+              <path d="M132 50 C 146 40 176 38 206 44"/><path d="M132 62 C 146 52 176 50 206 56"/>
+              <path d="M132 74 C 146 64 176 62 206 68"/><path d="M132 86 C 146 76 176 74 206 80"/>
+              <path d="M132 98 C 146 89 166 87 184 89"/>
+            </g>
+            <path class="turn" d="M120 40 C 136 24 176 20 222 28 L 222 128 C 178 120 136 124 120 137 Z"/>
+            <path class="ribbon" d="M124 140 L124 162 L128 157 L132 162 L132 138"/>
+          </svg>
+        </a>
+        <div class="fav-text">
+          <p class="fav-lede">Every writer begins as a reader. If I could hand you just one book, it would be this one.</p>
+          <!-- This block updates automatically from Goodreads. Don't edit by hand. -->
+          <!-- BOOKS-HOME:START -->
+          <p class="fav-title"><a href="books.html">Cloud Cuckoo Land</a></p>
+          <p class="fav-author">Anthony Doerr</p>
+          <!-- BOOKS-HOME:END -->
+          <p class="caption"><a href="books.html">More book recs →</a></p>
+        </div>
+      </div>
     </section>
   </main>
 
