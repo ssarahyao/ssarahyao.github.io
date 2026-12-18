@@ -20,7 +20,10 @@ from pathlib import Path
 WIDGET = "https://www.goodreads.com/review/grid_widget/94338001?shelf=divine&num_books=200"
 SHELF = "https://www.goodreads.com/review/list/94338001?shelf=divine"
 UA = {"User-Agent": "Mozilla/5.0 (portfolio-books-updater)"}
-PAGE = Path(__file__).resolve().parent.parent / "books.html"
+SITE = Path(__file__).resolve().parent.parent
+PAGE = SITE / "books.html"
+HOME = SITE / "index.html"
+HOME_COUNT = 4
 
 
 def get(url, tries=3):
@@ -94,6 +97,33 @@ def render(books):
     return "\n".join(out)
 
 
+def render_home(books):
+    """Newest few covers for the home page; each leads to the Books page."""
+    e = lambda s: html.escape(s, quote=True)
+    out = []
+    for b in books[:HOME_COUNT]:
+        label = f'{b["title"]} by {b["author"]}' if b["author"] else b["title"]
+        media = (f'<img src="{e(b["cover"])}" alt="" loading="lazy">' if b["cover"]
+                 else f'<span class="book-blank">{e(b["title"])}</span>')
+        out.append(f'        <li><a href="books.html" title="{e(label)}" aria-label="{e(label)}">{media}</a></li>')
+    return "\n".join(out)
+
+
+def replace_block(path, marker, body):
+    page = path.read_text(encoding="utf-8")
+    new = re.sub(
+        rf"(<!-- {marker}:START -->\n).*?(\s*<!-- {marker}:END -->)",
+        lambda m: m.group(1) + body + m.group(2),
+        page,
+        flags=re.S,
+    )
+    if new != page:
+        path.write_text(new, encoding="utf-8")
+        print(f"{path.name}: updated.")
+    else:
+        print(f"{path.name}: no change.")
+
+
 def main():
     try:
         books = fetch_items()
@@ -103,18 +133,8 @@ def main():
     if not books:
         print("Shelf widget had no books; leaving books.html unchanged.")
         return 0
-    page = PAGE.read_text(encoding="utf-8")
-    new = re.sub(
-        r"(<!-- BOOKS:START -->\n).*?(\n\s*<!-- BOOKS:END -->)",
-        lambda m: m.group(1) + render(books) + m.group(2),
-        page,
-        flags=re.S,
-    )
-    if new == page:
-        print("books.html: no change.")
-    else:
-        PAGE.write_text(new, encoding="utf-8")
-        print(f"books.html: updated with {len(books)} books.")
+    replace_block(PAGE, "BOOKS", render(books))
+    replace_block(HOME, "BOOKS-HOME", render_home(books))
     return 0
 
 
