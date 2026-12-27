@@ -55,7 +55,20 @@ def book_details(book_id, title):
     return url, html.unescape(author.group(1)).strip() if author else ""
 
 
+def known_authors():
+    """Authors already on the page, so a failed lookup never wipes one out."""
+    try:
+        page = PAGE.read_text(encoding="utf-8")
+    except OSError:
+        return {}
+    return {
+        html.unescape(t): html.unescape(a)
+        for t, a in re.findall(r'data-title="([^"]*)" data-author="([^"]+)"', page)
+    }
+
+
 def fetch_items():
+    cached = known_authors()
     js = get(WIDGET)
     # The widget is JS: var widget_code = '...escaped html...';
     markup = js.replace('\\"', '"').replace("\\/", "/").replace("\\n", "\n").replace("\\'", "'")
@@ -71,6 +84,7 @@ def fetch_items():
             link, author = book_details(book_id.group(1), title)
         else:
             link, author = "https://www.goodreads.com/search?q=" + urllib.parse.quote(title), ""
+        author = author or cached.get(title, "")
         books.append({"title": title, "author": author, "cover": cover, "link": link})
     return books
 
