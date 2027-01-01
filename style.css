@@ -290,3 +290,24 @@ a.card[href$=".html"] .card-title h2::after { content: " →"; }
 }
 
 .intro p.tagline { color: var(--ink); margin: 0 0 12px; }
+
+/* books: callout to the Figma cover series */
+.editions-callout { display: inline-flex; align-items: center; gap: 18px; margin-top: 10px; padding: 14px 20px 14px 16px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--tile); text-decoration: none;
+  transition: border-color .2s, transform .25s ease, box-shadow .25s ease; }
+.editions-callout:hover { border-color: var(--ink-faint); transform: translateY(-2px); box-shadow: 0 8px 20px -12px rgba(0,0,0,.25); }
+.mini-covers { display: flex; gap: 4px; flex: none; }
+.mini-covers span { width: 16px; height: 24px; border-radius: 1px; background: var(--bg);
+  background-image: linear-gradient(var(--ac), var(--ac)); background-size: 10px 1px; background-position: 3px 17px; background-repeat: no-repeat;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.editions-callout:hover .mini-covers span { transform: translateY(-3px); }
+.editions-callout:hover .mini-covers span:nth-child(2) { transition-delay: .03s; }
+.editions-callout:hover .mini-covers span:nth-child(3) { transition-delay: .06s; }
+.editions-callout:hover .mini-covers span:nth-child(4) { transition-delay: .09s; }
+.editions-callout:hover .mini-covers span:nth-child(5) { transition-delay: .12s; }
+.editions-callout:hover .mini-covers span:nth-child(6) { transition-delay: .15s; }
+.editions-callout:hover .mini-covers span:nth-child(7) { transition-delay: .18s; }
+.callout-text { font-size: var(--small); color: var(--ink-soft); line-height: 1.45; }
+.callout-text b { display: block; font-weight: 500; font-size: var(--text); color: var(--ink); }
+@media (max-width: 600px) { .editions-callout { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px; } .mini-covers span { width: 12px; height: 18px; background-position: 2px 13px; background-size: 8px 1px; } }
+@media (prefers-reduced-motion: reduce) { .editions-callout, .mini-covers span { transition: none; } }
